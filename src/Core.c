@@ -16,6 +16,8 @@ void Core___initCore(Vector3i* grid_size_) {
 void Core___cleanupCore() {
     free(Core___grid[0][0]);
     free(Core___grid);
+    Core___grid = NULL;
+    assert(Core___grid == NULL); // I don't even think this could ever be hit but it probably can't hurt to have.
 }
 
 ////

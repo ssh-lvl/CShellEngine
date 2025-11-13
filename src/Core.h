@@ -1,6 +1,7 @@
 #ifndef CSHELL_CORE_H
 #define CSHELL_CORE_H
 
+#include <assert.h>
 #include "Types.h"
 #include <stdlib.h>
 #include <stdio.h>
