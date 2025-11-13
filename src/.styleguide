@@ -1,0 +1,9 @@
+variable: variable_name
+constant: CONSTANT_VARIABLE
+method: methodName
+temporary variable: temporary_variable_
+private method/variable: _method/_variable
+directory: directory_name
+file: FileName
+namespace: NameSpace___
+method variant: methodName_VariantType
