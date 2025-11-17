@@ -1,3 +1,5 @@
+//// This file is an example.
+
 #include "Core.h"
 #include "Rendering.h" 
 
@@ -21,3 +23,5 @@ int main() {
     Core___cleanupCore(NULL);
     return 0;
 }
+
+////
