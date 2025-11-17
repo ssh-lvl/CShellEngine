@@ -1,14 +1,23 @@
 #include "Core.h"
 #include "Rendering.h" 
 
+void game_loop() {
+    printf("main method.\n");
+    Core___game_loop_quit_flag = true;
+}
+
+void render() {
+    Rendering___render(NULL);
+}
+
 int main() {
     Vector3i grid_size_ = {3,1,2};
-    Core___initCore(&grid_size_);
-    Rendering___init();
+    Core___initCore(&grid_size_,&game_loop,NULL);
+    Rendering___init(NULL);
     Rendering___setMapping(1,"Hello World!\n");
     Core___grid[0][0][0] = 1;
-    Rendering___render();
-    Rendering___cleanup();
-    Core___cleanupCore();
+    Core___startGameLoop(&render);
+    Rendering___cleanup(NULL);
+    Core___cleanupCore(NULL);
     return 0;
 }

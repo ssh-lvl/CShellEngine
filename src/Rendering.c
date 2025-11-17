@@ -34,7 +34,7 @@ void Rendering___initMappings(int initial_capacity) {
     Rendering___char_map_size = 0;
 }
 
-void Rendering___init() {
+void Rendering___init(void (*rendering_init_finished)()) {
     assert(Core___grid != NULL);
     Rendering___initMappings(4);
 
@@ -45,9 +45,16 @@ void Rendering___init() {
     Rendering___override_buffer[0] = '\0';
 
     printf("%s", Rendering___init_string);
+    if (rendering_init_finished != NULL) {
+        rendering_init_finished();
+    }
 }
 
-void Rendering___cleanup() {
+void Rendering___cleanup(void (*pre_rendering_cleanup)()) {
+    if (pre_rendering_cleanup != NULL) {
+        pre_rendering_cleanup();
+    }
+
     for (int i = 0; i < Rendering___char_map_size; i++) {
         free(Rendering___char_map[i]->str);
         free(Rendering___char_map[i]);
@@ -61,7 +68,7 @@ void Rendering___cleanup() {
 }
 
 // Attempt to render game grid
-void Rendering___render() {
+void Rendering___render(void (*pre_screen_print)()) {
     assert(Core___grid != NULL);
     Rendering___buffer[0] = '\0';
     for (int y = 0; y < Core___grid_size.y; y++) {
@@ -89,6 +96,10 @@ void Rendering___render() {
         for (size_t i = 0; i < len; i++) {
             Rendering___buffer[i] = Rendering___override_buffer[i];
         }
+    }
+
+    if (pre_screen_print != NULL) {
+        pre_screen_print();
     }
     
     // Print clear string and buffer to screen. Not the best method however I cannot currently be bothered.
