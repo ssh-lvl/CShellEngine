@@ -14,6 +14,7 @@ char* Rendering___buffer; // Printed to the console.
 char* Rendering___init_string = ""; // Printed to the console at the start of rendering. Used for disabling the cursor, etc, when starting render engine.
 char* Rendering___clear_string = ""; // Printed every time the screen 'clears'. Used to clear the console for next frame.
 char* Rendering___close_string = ""; // Printed when closing render engine, used for say, re-enabling the cursor, saying goodbye, etc.
+char* Rendering___previous_locale = ""; // Locale to return to.
 
 void Rendering___ensureBufferCapacity(char** buffer, size_t needed) {
 	if (!*buffer) {
@@ -36,6 +37,9 @@ void Rendering___initMappings(int initial_capacity) {
 
 void Rendering___init(void (*rendering_init_finished)()) {
     assert(Core___grid != NULL);
+    Rendering___previous_locale = setlocale(LC_ALL, NULL);
+
+    setlocale(LC_ALL, "en_US.UTF-8");
     Rendering___initMappings(4);
 
     // Allocate buffers dynamically
@@ -65,6 +69,7 @@ void Rendering___cleanup(void (*pre_rendering_cleanup)()) {
     free(Rendering___override_buffer);
 
     printf("%s", Rendering___close_string);
+    setlocale(LC_ALL, Rendering___previous_locale);
 }
 
 // Attempt to render game grid

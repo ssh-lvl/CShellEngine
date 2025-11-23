@@ -2,6 +2,7 @@
 
 #include "Core.h"
 #include "Rendering.h" 
+#include "Input.h"
 
 void game_loop() {
     printf("main method.\n");
@@ -16,8 +17,11 @@ int main() {
     Vector3i grid_size_ = {3,1,2};
     Core___initCore(&grid_size_,&game_loop,NULL);
     Rendering___init(NULL);
+    Input___setInputMode(false,false);
     Rendering___setMapping(1,"Hello World!\n");
     Core___grid[0][0][0] = 1;
+    if(Input___isKeyPressed('a')) printf("\na pressed\n");
+    printf("%c pressed\n",Input___getKey());
     Core___startGameLoop(&render);
     Rendering___cleanup(NULL);
     Core___cleanupCore(NULL);
