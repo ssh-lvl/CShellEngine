@@ -24,6 +24,7 @@ int main() {
     printf("\na pressed\n");
     printf("%c pressed\n",Input___getKey());
     Core___startGameLoop(&render);
+    printf("\ndelta time: %f\nrender time: %f\n",Core___delta_time,Rendering___render_time);
     Rendering___cleanup(NULL);
     Core___cleanupCore(NULL);
     Input___setInputMode(true,true);

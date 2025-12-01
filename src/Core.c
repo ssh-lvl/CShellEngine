@@ -5,6 +5,7 @@
 void (*_game_loop_method)() = NULL;
 Vector3i Core___grid_size; // Game grid size.
 int*** Core___grid = NULL;  // Game grid, 3D int array (IMPORTANT NOTE: id=0 is reserved by the engine! please do not use unless you wish to specifically render that space empty), kind of like a 'tilemap'. Where you put basically everything, such as: the player, enemies, UI, the world, etc. 
+double Core___delta_time; // How much time last frame took.
 
 // Initialize the core. Defines game grid at runtime
 void Core___initCore(Vector3i* grid_size_, void (*game_loop_method)(), void (*on_core_init_finished)()) {
@@ -40,7 +41,10 @@ bool Core___game_loop_quit_flag = false; // True is escape
 void Core___startGameLoop(void (*game_loop_quit)()) {
     assert(_game_loop_method != NULL);
     while (!Core___game_loop_quit_flag) {
+        clock_t start_frame_time_ = clock();
         _game_loop_method();
+        clock_t end_frame_time_ = clock();
+        Core___delta_time = (double)(end_frame_time_ - start_frame_time_) / CLOCKS_PER_SEC;
     }
     if (game_loop_quit != NULL) {
         game_loop_quit();

@@ -3,7 +3,7 @@
 #define CSHELL_RAND_H
 
 #include "Types.h"
-#include <time.h>
+#include "Core.h"
 
 //// namespace Random
 

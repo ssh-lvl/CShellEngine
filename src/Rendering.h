@@ -16,6 +16,7 @@ extern char* Rendering___init_string; // Printed to the console at the start of 
 extern char* Rendering___clear_string; // Printed every time the screen 'clears'. Used to clear the console for next frame.
 extern char* Rendering___close_string; // Printed when closing render engine, used for say, re-enabling the cursor, saying goodbye, etc.
 extern char* Rendering___previous_locale; // Locale to return to.
+extern double Rendering___render_time; // Amount of time it took to render.
 
 void Rendering___init(void (*rendering_init_finished)()); // Initialize rendering engine.
 void Rendering___cleanup(void (*pre_rendering_cleanup)());

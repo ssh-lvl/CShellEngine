@@ -15,6 +15,7 @@ char* Rendering___init_string = ""; // Printed to the console at the start of re
 char* Rendering___clear_string = ""; // Printed every time the screen 'clears'. Used to clear the console for next frame.
 char* Rendering___close_string = ""; // Printed when closing render engine, used for say, re-enabling the cursor, saying goodbye, etc.
 char* Rendering___previous_locale = ""; // Locale to return to.
+double Rendering___render_time; // Amount of time it took to render.
 
 void Rendering___ensureBufferCapacity(char** buffer, size_t needed) {
 	if (!*buffer) {
@@ -75,6 +76,7 @@ void Rendering___cleanup(void (*pre_rendering_cleanup)()) {
 // Attempt to render game grid
 void Rendering___render(void (*pre_screen_print)()) {
     assert(Core___grid != NULL);
+    clock_t start_render_time_ = clock();
     Rendering___buffer[0] = '\0';
     for (int y = 0; y < Core___grid_size.y; y++) {
         for (int x = 0; x < Core___grid_size.x; x++) {
@@ -109,6 +111,8 @@ void Rendering___render(void (*pre_screen_print)()) {
     
     // Print clear string and buffer to screen. Not the best method however I cannot currently be bothered.
     printf("%s%s", Rendering___clear_string, Rendering___buffer);
+    clock_t end_render_time_ = clock();
+    Rendering___render_time = (double)(end_render_time_ - start_render_time_) / CLOCKS_PER_SEC;
 }
 
 void Rendering___setMapping(int id, const char* str) {
