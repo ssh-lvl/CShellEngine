@@ -1,7 +1,9 @@
+#pragma once
 #ifndef CSHELL_TYPES_H
 #define CSHELL_TYPES_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
 typedef struct {
     int x;

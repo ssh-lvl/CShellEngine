@@ -20,11 +20,13 @@ int main() {
     Input___setInputMode(false,false);
     Rendering___setMapping(1,"Hello World!\n");
     Core___grid[0][0][0] = 1;
-    if(Input___isKeyPressed('a')) printf("\na pressed\n");
+    while(!Input___isKeyPressed('a'));
+    printf("\na pressed\n");
     printf("%c pressed\n",Input___getKey());
     Core___startGameLoop(&render);
     Rendering___cleanup(NULL);
     Core___cleanupCore(NULL);
+    Input___setInputMode(true,true);
     return 0;
 }
 

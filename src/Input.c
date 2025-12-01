@@ -26,12 +26,9 @@ void Input___setInputMode(const bool raw_input, const bool wait_for_enter) {
 
 // Attempts to return key pressed (raw int)
 int Input___getKey() {
-	unsigned char c_;
-	ssize_t n_ = read(STDIN_FILENO, &c_, 1);
-	if (n_ == 1) {
-		return (int)c_;
-	}
-	return -1;
+    unsigned char c_;
+    if (read(STDIN_FILENO, &c_, 1) == 1) return (int)c_;
+    return -1;
 }
 
 // Like getKey but it returns if the specified key is pressed

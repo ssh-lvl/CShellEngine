@@ -1,3 +1,4 @@
+#pragma once
 #ifndef CSHELL_RENDERING_H
 #define CSHELL_RENDERING_H
 

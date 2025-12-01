@@ -1,3 +1,4 @@
+#pragma once
 #ifndef CSHELL_CORE_H
 #define CSHELL_CORE_H
 
