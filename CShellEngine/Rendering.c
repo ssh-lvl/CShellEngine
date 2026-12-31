@@ -16,6 +16,7 @@ char* Rendering___clear_string = ""; // Printed every time the screen 'clears'. 
 char* Rendering___close_string = ""; // Printed when closing render engine, used for say, re-enabling the cursor, saying goodbye, etc.
 char* Rendering___previous_locale = ""; // Locale to return to.
 double Rendering___render_time; // Amount of time it took to render.
+int Rendering___starting_y = 0; // Which y layer to start rendering from, used to have the engine ignore grid layers used for raw data.
 
 void Rendering___ensureBufferCapacity(char** buffer, size_t needed) {
 	if (!*buffer) {
@@ -78,9 +79,10 @@ void Rendering___render(void (*pre_screen_print)()) {
     assert(Core___grid != NULL);
     clock_t start_render_time_ = clock();
     Rendering___buffer[0] = '\0';
-    for (int y = 0; y < Core___grid_size.y; y++) {
-        for (int x = 0; x < Core___grid_size.x; x++) {
-            for (int z = 0; z < Core___grid_size.z; z++) {
+    bool temp_contag = false;
+    for (int x = 0; x < Core___grid_size.x; x++) {
+        for (int z = 0; z < Core___grid_size.z; z++) {
+            for (int y = Core___grid_size.y-1; y > Rendering___starting_y-1; y--) {
                 int id_ = Core___grid[x][y][z];
                 if (id_ != 0) {
                     for (int i = 0; i < Rendering___char_map_size; i++) { 
@@ -88,10 +90,14 @@ void Rendering___render(void (*pre_screen_print)()) {
                             size_t needed = strlen(Rendering___buffer) + strlen(Rendering___char_map[i]->str) + 1;
                             Rendering___ensureBufferCapacity(&Rendering___buffer, needed);
                             strcat(Rendering___buffer, Rendering___char_map[i]->str);
+                            temp_contag = true;
                             break;
                         }
                     }
-                    break;
+                    if (temp_contag) {
+                        temp_contag = false;
+                        break;
+                    }
                 }
             }
         }
@@ -108,7 +114,7 @@ void Rendering___render(void (*pre_screen_print)()) {
     if (pre_screen_print != NULL) {
         pre_screen_print();
     }
-    
+
     // Print clear string and buffer to screen. Not the best method however I cannot currently be bothered.
     printf("%s%s", Rendering___clear_string, Rendering___buffer);
     clock_t end_render_time_ = clock();

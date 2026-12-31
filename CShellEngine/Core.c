@@ -12,6 +12,9 @@ void Core___initCore(Vector3i* grid_size_, void (*game_loop_method)(), void (*on
     setVector3i_Vector(&Core___grid_size,grid_size_);
     assert(game_loop_method != NULL);
     _game_loop_method = game_loop_method;
+    grid_size_->x+=1;
+    grid_size_->y+=1;
+    grid_size_->z+=1;
 
     // Very much not going to lie, pretty much stole this straight from stack overflow, dyanmically allocating 3d arrays hurts my head.
     Core___grid = malloc(grid_size_->x * (grid_size_->y + 1) * sizeof(int **));

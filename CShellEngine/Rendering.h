@@ -17,6 +17,7 @@ extern char* Rendering___clear_string; // Printed every time the screen 'clears'
 extern char* Rendering___close_string; // Printed when closing render engine, used for say, re-enabling the cursor, saying goodbye, etc.
 extern char* Rendering___previous_locale; // Locale to return to.
 extern double Rendering___render_time; // Amount of time it took to render.
+extern int Rendering___starting_y; // Which y layer to start rendering from, used to have the engine ignore grid layers used for raw data.
 
 void Rendering___init(void (*rendering_init_finished)()); // Initialize rendering engine.
 void Rendering___cleanup(void (*pre_rendering_cleanup)());

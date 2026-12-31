@@ -12,9 +12,9 @@ extern uint64_t Random___seeded_state;
 extern bool Random___use_seeded;
 
 
-uint64_t Random__generateSeed();
-uint32_t Random__nextUint32(uint64_t *state);
-uint64_t Random__nextUint64(uint64_t *state);
+uint64_t Random___generateSeed();
+uint32_t Random___nextUint32(uint64_t *state);
+uint64_t Random___nextUint64(uint64_t *state);
 
 void Random___setSeed(uint64_t seed);
 
